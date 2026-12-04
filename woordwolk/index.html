@@ -1623,7 +1623,7 @@ these they this those to too up us very was we were what when which who will wit
 const ENGELS_TEKEN = new Set(['and', 'are', 'for', 'have', 'that', 'the', 'they', 'this', 'what', 'with', 'you']);   // komen in het Nederlands niet voor
 /* Nooit samennemen: ze lijken op enkelvoud en meervoud, maar betekenen iets anders (gevonden met de tests). */
 const NOOIT_SAMEN = new Set(['deel|delen', 'duur|duren', 'kennis|kennissen', 'laag|lagen', 'lag|lagen', 'link|links', 'mis|missen', 'nieuw|nieuws',
-  'recht|rechts', 'slag|slagen', 'toon|tonen', 'vast|vasten', 'vrij|vrijen', 'vroeg|vroegen',
+  'recht|rechts', 'slag|slagen', 'toon|tonen', 'vast|vasten', 'vrij|vrijen', 'vroeg|vroegen', 'vier|vieren', 'plezier|plezieren',
   'druk|drukken', 'kort|korten', 'snel|snellen', 'sterk|sterken', 'stil|stillen', 'zon|zone', 'maat|mate', 'post|poste', 'kost|koste', 'rust|ruste']);
 
 /* ---------- Voorbeeld: verzonnen antwoorden ---------- */
@@ -1847,7 +1847,8 @@ function telAlles(lijst) {
 /* Enkelvoud en meervoud: alleen deze vaste patronen, en alleen als beide vormen in de tekst staan. */
 function vormen(w) {
   const uit = [w + 's', w + "'s"];
-  if (!/[^e]e[lr]$/.test(w)) uit.push(w + 'en');           // regel/regelen of kader/kaderen: dat is een werkwoord
+  // regel/regelen of kader/kaderen: dat is een werkwoord. v17.77: -ier en -iel hebben de klemtoon en krijgen gewoon -en (formulier/formulieren, profiel/profielen)
+  if (!/[^ei]e[lr]$/.test(w)) uit.push(w + 'en');
   if (/e$/.test(w)) uit.push(w + 'n');                      // ziekte/ziekten
   if (/(ee|ie)$/.test(w)) uit.push(w + 'ën');               // idee/ideeën
   const d = /(^|[^aeiou])[aeiou]([bdfgklmnprstvz])$/.exec(w);
