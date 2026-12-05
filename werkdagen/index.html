@@ -1821,6 +1821,8 @@ function reken() {
     det.push(`${esc(lang(x).replace(/^./, c => c.toUpperCase()))} is geen werkdag${esc(waarom)}. Je laatste werkdag is ${esc(lang(t.laatste))}.`);
   }
   det.push(`Van ${esc(lang(t.start))} tot en met ${esc(lang(t.laatste))} zijn er ${esc(meer(n, 'werkdag', 'werkdagen'))}.`);
+  // Ligt die startdag al achter ons, dan zegt de tool dat erbij: anders lees je een datum waar je niets meer mee kan
+  if (t.start < vandaag()) det.unshift('<strong>Let op: die dag is al voorbij.</strong> Je haalt het niet meer met dit aantal werkdagen. Kies een latere einddatum of minder werkdagen.');
   const eig = telt(k, t.start, x).eigen;
   Object.assign(r, {
     ok: true, doel: t.start, anker: x, nrs: t.geteld, van: t.start, tot: x, detail: det, metAan: true,
